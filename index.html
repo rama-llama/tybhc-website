@@ -36,6 +36,7 @@
         <li><a href="#mission">Mission &amp; vision</a></li>
         <li><a href="#work">Our pillars</a></li>
         <li><a href="#workshop">Workshops</a></li>
+        <li><a href="#moments">Photos</a></li>
         <li><a href="#team">Team</a></li>
         <li><a class="nav-cta" href="#join">Get involved</a></li>
       </ul>
@@ -202,6 +203,74 @@
           </ol>
         </div>
       </div>
+    </section>
+
+    <!-- MOMENTS: workshop photo gallery.
+         Each photo keeps its own shape: --ar is its width ÷ height, so every photo in a row
+         ends up the same height with nothing cropped. To add a photo, put a large copy
+         (about 1400px wide) and a small copy (800px wide, name ending in -800) in
+         assets/img/gallery/, then copy one <li> below and change the file names, --ar, alt text and caption. -->
+    <section class="moments" id="moments" aria-labelledby="moments-heading">
+      <div class="container">
+        <div class="moments-head" data-reveal>
+          <p class="moments-eyebrow"><span class="moments-pulse" aria-hidden="true"></span>Meet Your Brain! in action</p>
+          <h2 class="section-title" id="moments-heading">Moments from our workshops</h2>
+          <p class="moments-lede">Lobes, clay brains, puzzles, and a lot of good questions. Tap any photo to see it up close.</p>
+        </div>
+
+        <ul class="gallery" data-gallery>
+          <li class="g-row">
+            <ul class="g-row-items">
+              <li class="g-item" style="--ar:1.204; --d:0">
+                <button class="g-card" type="button" data-full="assets/img/gallery/workshop-lobes.jpg">
+                  <img src="assets/img/gallery/workshop-lobes-800.jpg" srcset="assets/img/gallery/workshop-lobes-800.jpg 800w, assets/img/gallery/workshop-lobes.jpg 1204w" sizes="(max-width: 700px) 100vw, 40vw" width="1204" height="1000" loading="lazy" decoding="async" alt="Two student presenters stand beside a projected slide titled “Meet the Lobes!”, a color-coded brain labeled with its lobes, while kids watch from their tables.">
+                  <span class="g-caption"><strong>Meet the lobes</strong><span>A tour of the frontal, parietal, temporal, and occipital lobes.</span></span>
+                </button>
+              </li>
+              <li class="g-item" style="--ar:1.082; --d:1">
+                <button class="g-card" type="button" data-full="assets/img/gallery/workshop-hands-on.jpg">
+                  <img src="assets/img/gallery/workshop-hands-on-800.jpg" srcset="assets/img/gallery/workshop-hands-on-800.jpg 800w, assets/img/gallery/workshop-hands-on.jpg 1190w" sizes="(max-width: 700px) 100vw, 36vw" width="1190" height="1100" loading="lazy" decoding="async" alt="Kids gather around a table shaping colorful clay with a student volunteer, while parents look on.">
+                  <span class="g-caption"><strong>Be a neuroscientist</strong><span>Hands-on time: building brains out of clay.</span></span>
+                </button>
+              </li>
+              <li class="g-item" style="--ar:0.776; --d:2">
+                <button class="g-card" type="button" data-full="assets/img/gallery/workshop-puzzles.jpg">
+                  <img src="assets/img/gallery/workshop-puzzles-800.jpg" srcset="assets/img/gallery/workshop-puzzles-800.jpg 800w, assets/img/gallery/workshop-puzzles.jpg 864w" sizes="(max-width: 700px) 100vw, 26vw" width="864" height="1114" loading="lazy" decoding="async" alt="A student volunteer shows a group of kids how to work a Rubik’s cube while they try their own.">
+                  <span class="g-caption"><strong>Practice rewires the brain</strong><span>Learning a new skill, one twist at a time.</span></span>
+                </button>
+              </li>
+            </ul>
+          </li>
+          <li class="g-row">
+            <ul class="g-row-items">
+              <li class="g-item" style="--ar:1.244; --d:0">
+                <button class="g-card" type="button" data-full="assets/img/gallery/workshop-neuroplasticity.jpg">
+                  <img src="assets/img/gallery/workshop-neuroplasticity-800.jpg" srcset="assets/img/gallery/workshop-neuroplasticity-800.jpg 800w, assets/img/gallery/workshop-neuroplasticity.jpg 1348w" sizes="(max-width: 700px) 100vw, 50vw" width="1348" height="1084" loading="lazy" decoding="async" alt="A full room of kids and parents watches a slide about neuroplasticity, with tubs of clay lined up on a table in the foreground.">
+                  <span class="g-caption"><strong>Neuroplasticity</strong><span>How brains change every time we learn.</span></span>
+                </button>
+              </li>
+              <li class="g-item" style="--ar:1.243; --d:1">
+                <button class="g-card" type="button" data-full="assets/img/gallery/workshop-qanda.jpg">
+                  <img src="assets/img/gallery/workshop-qanda-800.jpg" srcset="assets/img/gallery/workshop-qanda-800.jpg 800w, assets/img/gallery/workshop-qanda.jpg 1216w" sizes="(max-width: 700px) 100vw, 50vw" width="1216" height="978" loading="lazy" decoding="async" alt="Kids line up at the front of the room in front of a “Q &amp; A” slide, alongside the student presenters.">
+                  <span class="g-caption"><strong>Q&amp;A</strong><span>The best part: kids bringing their own questions.</span></span>
+                </button>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Full-size photo viewer -->
+      <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+        <figure class="lb-figure">
+          <img class="lb-img" alt="" data-lb-img>
+          <figcaption class="lb-caption" data-lb-caption></figcaption>
+        </figure>
+        <p class="lb-count" data-lb-count aria-live="polite"></p>
+        <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg></button>
+        <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+        <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+      </dialog>
     </section>
 
     <!-- PRIORITIES -->

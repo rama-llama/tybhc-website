@@ -78,6 +78,88 @@
     reveals.forEach(el => ro.observe(el));
   }
 
+  /* ---------- Moments: each photo wipes in as it scrolls into view ---------- */
+  const moments = document.querySelector(".moments");
+  const tiles = document.querySelectorAll("[data-gallery] .g-item");
+  if (moments && tiles.length) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      moments.classList.add("is-seen");
+      tiles.forEach(t => t.classList.add("in"));
+    } else {
+      const go = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in");
+          moments.classList.add("is-seen");
+          go.unobserve(entry.target);
+        });
+      }, { threshold: 0.2 });
+      tiles.forEach(t => go.observe(t));
+    }
+  }
+
+  /* ---------- Moments: full-size photo viewer ---------- */
+  const lightbox = document.querySelector("[data-lightbox]");
+  const cards = Array.from(document.querySelectorAll("[data-gallery] [data-full]"));
+  if (lightbox && cards.length && typeof lightbox.showModal === "function") {
+    const lbImg = lightbox.querySelector("[data-lb-img]");
+    const lbCaption = lightbox.querySelector("[data-lb-caption]");
+    const lbCount = lightbox.querySelector("[data-lb-count]");
+    let current = 0;
+    let opener = null;
+
+    const render = (i, direction) => {
+      current = (i + cards.length) % cards.length;
+      const card = cards[current];
+      const thumb = card.querySelector("img");
+      lbImg.src = card.dataset.full;
+      lbImg.alt = thumb.alt;
+      lbCaption.innerHTML = card.querySelector(".g-caption").innerHTML;
+      lbCount.textContent = `${current + 1} / ${cards.length}`;
+      if (direction && !reduceMotion) {
+        lbImg.style.setProperty("--swap-from", direction > 0 ? "28px" : "-28px");
+        lbImg.classList.remove("is-swapping");
+        void lbImg.offsetWidth; // restart the animation
+        lbImg.classList.add("is-swapping");
+      }
+      // warm up the next photo so arrowing through feels instant
+      const next = new Image();
+      next.src = cards[(current + 1) % cards.length].dataset.full;
+    };
+
+    const open = (i, trigger) => {
+      opener = trigger;
+      render(i);
+      lightbox.showModal();
+      document.body.classList.add("lb-open");
+    };
+    const close = () => lightbox.close();
+
+    cards.forEach((card, i) => card.addEventListener("click", () => open(i, card)));
+    lightbox.querySelector("[data-lb-close]").addEventListener("click", close);
+    lightbox.querySelector("[data-lb-prev]").addEventListener("click", () => render(current - 1, -1));
+    lightbox.querySelector("[data-lb-next]").addEventListener("click", () => render(current + 1, 1));
+    lightbox.addEventListener("close", () => {
+      document.body.classList.remove("lb-open");
+      if (opener) opener.focus();
+    });
+    // click on the dark backdrop (not the photo or buttons) closes it
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox || e.target.classList.contains("lb-figure")) close(); });
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); render(current + 1, 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); render(current - 1, -1); }
+    });
+    // swipe left/right on phones
+    let touchX = null;
+    lightbox.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) render(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      touchX = null;
+    }, { passive: true });
+  }
+
   /* ---------- Footer year ---------- */
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
