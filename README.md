@@ -16,6 +16,7 @@ assets/favicon.svg         browser tab icon (the brain logo on a navy tile)
 assets/img/logo-mark.svg   the TYBHC brain logo, used in the header and footer
 assets/img/social-preview.png  image shown when the link is shared (1200×630)
 assets/img/logo-square.png     square logo with name, for social media profiles (1080×1080)
+assets/img/gallery/        workshop photos for the "Moments" section (a large copy plus a small -800 copy of each)
 .nojekyll                  tells GitHub Pages to serve files as-is
 ```
 
@@ -53,6 +54,17 @@ The blue-to-pink "brand gradient" (`--brand-gradient` in `styles.css`) is used f
 **Fonts** (from Google Fonts):
 - *Bricolage Grotesque* for headings
 - *Atkinson Hyperlegible* for body text, designed by the Braille Institute to be easy to read for everyone
+
+## Workshop photos ("Moments" section)
+
+The photo gallery sits right after the Workshops section and has its own **Photos** link in the menu. Each photo wipes into view as you scroll to it, lights up when you hover over it, and opens full-size when clicked (arrow keys or swiping move between photos, Esc closes).
+
+To add a photo:
+1. Save two copies in `assets/img/gallery/`: one about 1400px wide (e.g. `workshop-clay.jpg`) and one 800px wide ending in `-800` (e.g. `workshop-clay-800.jpg`). JPEG at about 80% quality keeps them small.
+2. In `index.html`, copy one `<li class="g-item">` block inside the "MOMENTS" section and update the file names, the `width`/`height`, the alt text and the caption.
+3. Set `--ar` to the photo's width ÷ height (e.g. 1200 ÷ 1000 = 1.2). Photos in the same row line up at the same height without being cropped, so 2–3 photos per row looks best.
+
+Only post photos of kids whose parents have agreed to it.
 
 ## Editing content
 
