@@ -16,7 +16,7 @@ assets/favicon.svg         browser tab icon (the brain logo on a navy tile)
 assets/img/logo-mark.svg   the TYBHC brain logo, used in the header and footer
 assets/img/social-preview.png  image shown when the link is shared (1200×630)
 assets/img/logo-square.png     square logo with name, for social media profiles (1080×1080)
-assets/img/gallery/        workshop photos for the "Moments" section (a large copy plus a small -800 copy of each)
+assets/img/gallery/        workshop photos for "Previous workshops" (a large copy plus a small -800 copy of each)
 .nojekyll                  tells GitHub Pages to serve files as-is
 ```
 
@@ -55,16 +55,23 @@ The blue-to-pink "brand gradient" (`--brand-gradient` in `styles.css`) is used f
 - *Bricolage Grotesque* for headings
 - *Atkinson Hyperlegible* for body text, designed by the Braille Institute to be easy to read for everyone
 
-## Workshop photos ("Moments" section)
+## Workshops
 
-The photo gallery sits right after the Workshops section and has its own **Photos** link in the menu. Each photo wipes into view as you scroll to it, lights up when you hover over it, and opens full-size when clicked (arrow keys or swiping move between photos, Esc closes).
+The **Workshops** menu link goes to two sections:
+
+- **Upcoming workshops**: currently a "Coming soon" card with buttons to follow on Instagram and to ask about hosting. When a date is set, replace the sentence in the card (search `index.html` for `soon-text`).
+- **Previous workshops**: one `<article class="past">` per past workshop, each with the date and place, *What we did*, *The impact* (three number tiles), and its photos. To add a workshop, copy the whole `<article>` and put the newest at the top.
+
+Photos wipe into view as you scroll, light up on hover, and open full-size when clicked (arrow keys or swiping move between photos, Esc closes).
 
 To add a photo:
 1. Save two copies in `assets/img/gallery/`: one about 1400px wide (e.g. `workshop-clay.jpg`) and one 800px wide ending in `-800` (e.g. `workshop-clay-800.jpg`). JPEG at about 80% quality keeps them small.
-2. In `index.html`, copy one `<li class="g-item">` block inside the "MOMENTS" section and update the file names, the `width`/`height`, the alt text and the caption.
-3. Set `--ar` to the photo's width ÷ height (e.g. 1200 ÷ 1000 = 1.2). Photos in the same row line up at the same height without being cropped, so 2–3 photos per row looks best.
+2. Copy one `<figure class="g-item">` block and update the file names, `width`/`height`, alt text and caption.
+3. Each row (`<li class="g-row">`) lists its photos' shapes in `grid-template-columns`, one number per photo: width ÷ height followed by `fr` (e.g. a 1200×1000 photo is `1.2fr`). Photos in a row then line up at the same height without being cropped; 2–3 per row looks best.
 
 Only post photos of kids whose parents have agreed to it.
+
+**After changing `styles.css` or `main.js`**, bump the `?v=3` number where they are linked in `index.html` (and `404.html` for the stylesheet) so visitors' browsers load the new version instead of an old saved copy.
 
 ## Editing content
 
