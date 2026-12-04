@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,8 +35,7 @@
       <ul class="nav-links" id="nav-links" data-nav-links>
         <li><a href="#mission">Mission &amp; vision</a></li>
         <li><a href="#work">Our pillars</a></li>
-        <li><a href="#workshop">Workshops</a></li>
-        <li><a href="#moments">Photos</a></li>
+        <li><a href="#workshops">Workshops</a></li>
         <li><a href="#team">Team</a></li>
         <li><a class="nav-cta" href="#join">Get involved</a></li>
       </ul>
@@ -162,102 +161,94 @@
       </div>
     </section>
 
-    <!-- WORKSHOP -->
-    <section class="workshop" id="workshop" aria-labelledby="workshop-heading">
-      <div class="container workshop-grid">
-        <div class="workshop-intro">
-          <h2 class="section-title" id="workshop-heading">Meet Your Brain!</h2>
-          <p class="workshop-lede">Our hands-on workshop for kids ages 8–13 and their families, led by local high school students. It’s free, it’s interactive, and nobody leaves without building something.</p>
-          <dl class="workshop-facts">
-            <div><dt>Who</dt><dd>Kids 8–13 and their parents</dd></div>
-            <div><dt>Where</dt><dd>Local libraries and schools around Katy</dd></div>
-            <div><dt>Cost</dt><dd>Free</dd></div>
-          </dl>
-          <div class="next-session">
-            <p class="next-label">Next session</p>
-            <p>New dates are coming soon.</p>
-          </div>
+    <!-- UPCOMING WORKSHOPS -->
+    <section class="upcoming" id="workshops" aria-labelledby="upcoming-heading">
+      <div class="container upcoming-grid">
+        <div class="upcoming-intro" data-reveal>
+          <h2 class="section-title" id="upcoming-heading">Upcoming workshops</h2>
+          <p class="upcoming-lede">Free, hands-on brain science for kids and families, taught by high school students who love this stuff.</p>
         </div>
-        <div class="session">
-          <div class="session-head">
-            <p class="session-badge">Our last session</p>
-            <p class="session-when"><time datetime="2026-11-21">Saturday, November 21, 2026</time><span>Cinco Ranch Branch Library</span></p>
-            <p class="session-note">Every session is a little different. Here’s how our last one ran.</p>
+        <div class="soon-card" data-reveal>
+          <span class="soon-orbit" aria-hidden="true"><span></span><span></span><span></span></span>
+          <p class="soon-badge"><span class="soon-dot" aria-hidden="true"></span>Coming soon</p>
+          <p class="soon-text">Our next workshop is in the works. New dates will be posted here first.</p>
+          <div class="soon-actions">
+            <a class="btn btn-signal" href="https://www.instagram.com/txybhc/" target="_blank" rel="noopener">Follow for dates</a>
+            <a class="btn btn-ghost" href="#join">Host a workshop</a>
           </div>
-          <ol class="agenda">
-            <li>
-              <span class="agenda-time">15–20 min</span>
-              <h3>Tour the brain</h3>
-              <p>The four lobes, the cerebellum, and the brainstem, plus how neurons send messages and how practice rewires them. Expect a lot of wiggling, balancing, and remembering what you ate for breakfast.</p>
-            </li>
-            <li>
-              <span class="agenda-time">30 min</span>
-              <h3>Be a neuroscientist</h3>
-              <p>Sculpt a brain out of clay, build neurons from pipe cleaners, and play brain-trick games and mini Jeopardy for prizes.</p>
-            </li>
-            <li>
-              <span class="agenda-time">10 min</span>
-              <h3>Keep it healthy</h3>
-              <p>Sleep, food, movement, friends, and breaks: the everyday habits that get a brain ready to learn.</p>
-            </li>
-          </ol>
         </div>
       </div>
     </section>
 
-    <!-- MOMENTS: workshop photo gallery.
-         Each photo keeps its own shape: --ar is its width ÷ height, so every photo in a row
-         ends up the same height with nothing cropped. To add a photo, put a large copy
-         (about 1400px wide) and a small copy (800px wide, name ending in -800) in
-         assets/img/gallery/, then copy one <li> below and change the file names, --ar, alt text and caption. -->
-    <section class="moments" id="moments" aria-labelledby="moments-heading">
+    <!-- PREVIOUS WORKSHOPS
+         Each past workshop is one <article class="past">. To add a new one, copy the whole
+         <article> and put the newest at the top.
+         Photos: each photo's --ar is its width ÷ height. Photos in a row share one height
+         without being cropped. Add a large (~1400px) and a small (-800) copy to assets/img/gallery/. -->
+    <section class="previous" id="previous-workshops" aria-labelledby="previous-heading">
       <div class="container">
-        <div class="moments-head" data-reveal>
-          <p class="moments-eyebrow"><span class="moments-pulse" aria-hidden="true"></span>Meet Your Brain! in action</p>
-          <h2 class="section-title" id="moments-heading">Moments from our workshops</h2>
-          <p class="moments-lede">Lobes, clay brains, puzzles, and a lot of good questions. Tap any photo to see it up close.</p>
-        </div>
+        <h2 class="section-title previous-title" id="previous-heading" data-reveal>Previous workshops</h2>
 
-        <ul class="gallery" data-gallery>
-          <li class="g-row">
-            <ul class="g-row-items">
-              <li class="g-item" style="--ar:1.204; --d:0">
+        <article class="past" aria-labelledby="past-mybrain">
+          <header class="past-head" data-reveal>
+            <p class="past-meta"><time datetime="2026-11-21">November 21, 2026</time><span aria-hidden="true">·</span>Cinco Ranch Branch Library, Katy</p>
+            <h3 class="past-title" id="past-mybrain">Meet Your Brain!</h3>
+          </header>
+
+          <div class="past-body">
+            <div class="past-story" data-reveal>
+              <h4 class="past-label">What we did</h4>
+              <p>Our high school volunteers took kids on a tour of the brain, from the four lobes to the cerebellum and brainstem, and showed how practice physically rewires it. Then the kids got to be neuroscientists themselves: sculpting brains out of clay, taking on puzzle challenges, and firing off questions of their own.</p>
+            </div>
+
+            <div class="past-impact" data-reveal>
+              <h4 class="past-label">The impact</h4>
+              <ul class="impact-stats">
+                <li><span class="impact-num"><span aria-hidden="true">~</span><span data-count="15">15</span></span><span class="impact-label">kids attended</span></li>
+                <li><span class="impact-num">6–14</span><span class="impact-label">years old</span></li>
+                <li><span class="impact-num">Free</span><span class="impact-label">for every family</span></li>
+              </ul>
+              <p class="impact-text">Kids walked out with a real connection to the organ behind every thought, feeling, and memory they have, and with a spark of curiosity about neuroscience we hope keeps growing.</p>
+            </div>
+          </div>
+
+          <ul class="gallery" data-gallery aria-label="Photos from Meet Your Brain!">
+            <li class="g-row" style="grid-template-columns: 1.204fr 1.082fr 0.776fr">
+              <figure class="g-item" style="--d:0">
                 <button class="g-card" type="button" data-full="assets/img/gallery/workshop-lobes.jpg">
                   <img src="assets/img/gallery/workshop-lobes-800.jpg" srcset="assets/img/gallery/workshop-lobes-800.jpg 800w, assets/img/gallery/workshop-lobes.jpg 1204w" sizes="(max-width: 700px) 100vw, 40vw" width="1204" height="1000" loading="lazy" decoding="async" alt="Two student presenters stand beside a projected slide titled “Meet the Lobes!”, a color-coded brain labeled with its lobes, while kids watch from their tables.">
                   <span class="g-caption"><strong>Meet the lobes</strong><span>A tour of the frontal, parietal, temporal, and occipital lobes.</span></span>
                 </button>
-              </li>
-              <li class="g-item" style="--ar:1.082; --d:1">
+              </figure>
+              <figure class="g-item" style="--d:1">
                 <button class="g-card" type="button" data-full="assets/img/gallery/workshop-hands-on.jpg">
                   <img src="assets/img/gallery/workshop-hands-on-800.jpg" srcset="assets/img/gallery/workshop-hands-on-800.jpg 800w, assets/img/gallery/workshop-hands-on.jpg 1190w" sizes="(max-width: 700px) 100vw, 36vw" width="1190" height="1100" loading="lazy" decoding="async" alt="Kids gather around a table shaping colorful clay with a student volunteer, while parents look on.">
                   <span class="g-caption"><strong>Be a neuroscientist</strong><span>Hands-on time: building brains out of clay.</span></span>
                 </button>
-              </li>
-              <li class="g-item" style="--ar:0.776; --d:2">
+              </figure>
+              <figure class="g-item" style="--d:2">
                 <button class="g-card" type="button" data-full="assets/img/gallery/workshop-puzzles.jpg">
                   <img src="assets/img/gallery/workshop-puzzles-800.jpg" srcset="assets/img/gallery/workshop-puzzles-800.jpg 800w, assets/img/gallery/workshop-puzzles.jpg 864w" sizes="(max-width: 700px) 100vw, 26vw" width="864" height="1114" loading="lazy" decoding="async" alt="A student volunteer shows a group of kids how to work a Rubik’s cube while they try their own.">
                   <span class="g-caption"><strong>Practice rewires the brain</strong><span>Learning a new skill, one twist at a time.</span></span>
                 </button>
-              </li>
-            </ul>
-          </li>
-          <li class="g-row">
-            <ul class="g-row-items">
-              <li class="g-item" style="--ar:1.244; --d:0">
+              </figure>
+            </li>
+            <li class="g-row" style="grid-template-columns: 1.244fr 1.243fr">
+              <figure class="g-item" style="--d:0">
                 <button class="g-card" type="button" data-full="assets/img/gallery/workshop-neuroplasticity.jpg">
                   <img src="assets/img/gallery/workshop-neuroplasticity-800.jpg" srcset="assets/img/gallery/workshop-neuroplasticity-800.jpg 800w, assets/img/gallery/workshop-neuroplasticity.jpg 1348w" sizes="(max-width: 700px) 100vw, 50vw" width="1348" height="1084" loading="lazy" decoding="async" alt="A full room of kids and parents watches a slide about neuroplasticity, with tubs of clay lined up on a table in the foreground.">
                   <span class="g-caption"><strong>Neuroplasticity</strong><span>How brains change every time we learn.</span></span>
                 </button>
-              </li>
-              <li class="g-item" style="--ar:1.243; --d:1">
+              </figure>
+              <figure class="g-item" style="--d:1">
                 <button class="g-card" type="button" data-full="assets/img/gallery/workshop-qanda.jpg">
                   <img src="assets/img/gallery/workshop-qanda-800.jpg" srcset="assets/img/gallery/workshop-qanda-800.jpg 800w, assets/img/gallery/workshop-qanda.jpg 1216w" sizes="(max-width: 700px) 100vw, 50vw" width="1216" height="978" loading="lazy" decoding="async" alt="Kids line up at the front of the room in front of a “Q &amp; A” slide, alongside the student presenters.">
                   <span class="g-caption"><strong>Q&amp;A</strong><span>The best part: kids bringing their own questions.</span></span>
                 </button>
-              </li>
-            </ul>
-          </li>
-        </ul>
+              </figure>
+            </li>
+          </ul>
+        </article>
       </div>
 
       <!-- Full-size photo viewer -->
@@ -354,7 +345,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/neural-field.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/neural-field.js?v=3" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

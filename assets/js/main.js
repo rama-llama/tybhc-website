@@ -78,8 +78,8 @@
     reveals.forEach(el => ro.observe(el));
   }
 
-  /* ---------- Moments: each photo wipes in as it scrolls into view ---------- */
-  const moments = document.querySelector(".moments");
+  /* ---------- Previous workshops: each photo wipes in as it scrolls into view ---------- */
+  const moments = document.querySelector(".previous");
   const tiles = document.querySelectorAll("[data-gallery] .g-item");
   if (moments && tiles.length) {
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -98,7 +98,7 @@
     }
   }
 
-  /* ---------- Moments: full-size photo viewer ---------- */
+  /* ---------- Previous workshops: full-size photo viewer ---------- */
   const lightbox = document.querySelector("[data-lightbox]");
   const cards = Array.from(document.querySelectorAll("[data-gallery] [data-full]"));
   if (lightbox && cards.length && typeof lightbox.showModal === "function") {
@@ -158,6 +158,26 @@
       if (Math.abs(dx) > 50) render(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
       touchX = null;
     }, { passive: true });
+  }
+
+  /* ---------- Impact numbers count up the first time they appear ---------- */
+  const counters = document.querySelectorAll("[data-count]");
+  if (counters.length && !reduceMotion && "IntersectionObserver" in window) {
+    const co = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        co.unobserve(entry.target);
+        const el = entry.target, end = Number(el.dataset.count), start = performance.now(), dur = 1400;
+        const tick = (now) => {
+          const t = Math.min((now - start) / dur, 1);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = "0";
+        setTimeout(() => requestAnimationFrame(tick), 250);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(c => co.observe(c));
   }
 
   /* ---------- Footer year ---------- */
