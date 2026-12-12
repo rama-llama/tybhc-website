@@ -654,7 +654,6 @@ body.lb-open { overflow: hidden; }
 }
 .member h3 { font-size: var(--step-2); }
 .member p { color: var(--ink-soft); margin-top: .3rem; }
-.member-open .member-initial { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 2px rgba(20, 28, 51, .25); }
 
 /* ---------- Join ---------- */
 .join {
@@ -673,6 +672,7 @@ body.lb-open { overflow: hidden; }
 .join-path h3 { font-size: var(--step-2); margin-bottom: .75rem; color: var(--signal); }
 .join-path p { color: var(--frost-soft); margin-bottom: 1.5rem; }
 .join-btn { margin-top: auto; }
+.join-contact { display: flex; justify-content: center; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--night-deep); color: var(--frost-soft); padding: 3rem 0 3.5rem; border-top: 1px solid rgba(230, 235, 242, .08); }
